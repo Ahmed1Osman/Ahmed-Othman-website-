@@ -17,7 +17,6 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-// ✅ Next.js 16 async params
 export async function generateMetadata(
   { params }: { params: Promise<{ slug: string }> }
 ): Promise<Metadata> {
@@ -32,7 +31,6 @@ export async function generateMetadata(
   };
 }
 
-// ✅ Page
 export default async function ProjectPage(
   { params }: { params: Promise<{ slug: string }> }
 ) {
@@ -46,7 +44,7 @@ export default async function ProjectPage(
   const caseStudyUrl = extractUrl(project.caseStudyUrl);
 
   return (
-    <Container>
+    <Container className="py-16 lg:py-24">
       {/* Back */}
       <Link
         href="/projects"
@@ -77,19 +75,15 @@ export default async function ProjectPage(
 
         {/* Actions */}
         <div className="flex gap-3 flex-wrap">
-          {demoUrl ? (
+          {demoUrl && (
             <a
               href={demoUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-bg font-semibold rounded-md text-sm"
             >
-              Live demo <ExternalLink size={14} />
+              Live site <ExternalLink size={14} />
             </a>
-          ) : (
-            <span className="inline-flex items-center gap-2 px-4 py-2 border border-line rounded-md text-sm text-faint">
-              Demo coming soon
-            </span>
           )}
 
           {repoUrl && (
@@ -116,13 +110,13 @@ export default async function ProjectPage(
         </div>
       </div>
 
-      {/* ✅ Screenshot (FIXED) */}
+      {/* Screenshot */}
       {project.screenshots?.length > 0 && (
         <div className="mt-12 aspect-video border border-line rounded-lg overflow-hidden">
           <img
             src={project.screenshots[0]}
             alt={project.name}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
           />
         </div>
       )}

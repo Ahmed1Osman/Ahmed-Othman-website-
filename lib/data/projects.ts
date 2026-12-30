@@ -1,8 +1,7 @@
 export type ProjectCategory =
-  | 'LLM Applications'
-  | 'RAG Systems'
   | 'AI Agents'
-  | 'Backend APIs';
+  | 'Full-Stack Platforms'
+  | 'RAG Systems';
 
 export interface Project {
   slug: string;
@@ -18,7 +17,7 @@ export interface Project {
   features: string[];
   results: string[];
   tech: string[];
-  // Leave null until a real asset exists — components render a placeholder instead.
+  // Leave null when there is nothing public to link to.
   demoUrl: string | null;
   repoUrl: string | null;
   caseStudyUrl: string | null;
@@ -30,118 +29,151 @@ export interface Project {
 // Add a new project by appending one object here. No component needs to change.
 export const projects: Project[] = [
   {
-    slug: 'hakeem-7b',
-    name: 'Hakeem-7B',
-    org: 'Vionex',
-    oneLiner: 'Arabic medical-reasoning LLM, fine-tuned and benchmarked against 18 models.',
-    category: 'LLM Applications',
-    status: 'production',
-    problem:
-      'General-purpose and even biomedical LLMs perform poorly on Arabic medical reasoning — there was no small, deployable model tuned specifically for Arabic clinical use cases.',
-    solution:
-      'Built a 4-stage training pipeline — domain-adaptive pretraining, chain-of-thought SFT distilled from Claude Opus 4.6, DPO, and identity alignment — on a Falcon-H1-7B hybrid Mamba+Attention base.',
-    contribution:
-      'Contributed to the model as part of the Vionex team, responsible for training and evaluation: ran distributed training on 8×A100 / 2×H100 infrastructure and built the evaluation harness.',
-    architecture: 'DAPT → CoT SFT (distilled) → DPO → identity alignment, on Falcon-H1-7B (Mamba + Attention hybrid).',
-    features: [
-      '18-model evaluation harness with per-specialty scoring',
-      'Blind LLM-as-judge reasoning-quality assessment',
-      'Distributed training across 8×A100 / 2×H100',
-    ],
-    results: [
-      'Ranked #8 of 18 models on MedAraBench (0.575) — ahead of every model ≤9B, OpenBioLLM-70B, and all other Arabic LLMs tested (Fanar, ALLaM, AceGPT, Jais)',
-    ],
-    tech: ['PyTorch', 'HuggingFace Transformers', 'TRL', 'vLLM', 'DAPT/SFT/DPO', 'LLM-as-judge'],
-    demoUrl: 'https://huggingface.co/Vionex-digital/Hakeem-7B',
-    repoUrl: null,
-    caseStudyUrl: 'https://www.vionex.digital/blog/building-hakeem-7b-arabic-medical-reasoner',
-    screenshots: ['/hakeem_banner.png'],
-    featured: true,
-  },
-  {
-    slug: 'intelligent-rag-system',
-    name: 'Intelligent RAG System',
-    oneLiner: 'Production RAG platform, 7-microservice architecture, hybrid retrieval.',
-    category: 'RAG Systems',
-    status: 'production',
-    problem:
-      'Enterprise RAG deployments often fail on retrieval quality — single-method retrieval misses relevant context, and there is no systematic way to measure answer accuracy before shipping.',
-    solution:
-      'Built a production RAG platform on a 7-microservice architecture with hybrid retrieval combining BM25, dense embeddings, and reranking, evaluated continuously with RAGAS.',
-    contribution: 'Designed and built the platform end to end, including the retrieval pipeline and evaluation loop.',
-    architecture: '7 microservices behind FastAPI, hybrid BM25 + dense retrieval with a reranking stage, Airflow-orchestrated ingestion.',
-    features: ['Hybrid BM25 + dense + reranking retrieval', 'Continuous RAGAS evaluation loop', 'Dockerized microservice architecture'],
-    results: ['90%+ answer accuracy measured with RAGAS'],
-    tech: ['LangChain', 'FastAPI', 'ChromaDB', 'PostgreSQL', 'Redis', 'Docker', 'Airflow'],
-    demoUrl: null,
-    repoUrl: 'https://github.com/Ahmed1Osman/RAG-System',
-    caseStudyUrl: null,
-    screenshots: ['/chat-interface.png'],
-    featured: true,
-  },
-  {
     slug: 'musa-voice-agent',
     name: 'Musa',
-    oneLiner: 'Arabic voice AI agent with multimodal reasoning and persistent memory.',
+    oneLiner: 'Arabic voice assistant that talks, remembers past chats, uses tools, and reads images.',
     category: 'AI Agents',
     status: 'shipped',
     problem:
-      'Voice agents for Arabic typically lose context across sessions and are locked to a single model provider, limiting reliability and flexibility.',
+      'Voice assistants for Arabic often lose context between sessions and depend on a single model provider.',
     solution:
-      'Built an Arabic voice AI agent on LangGraph with multimodal reasoning, cross-session persistent memory, and MCP-based tool integration routed across multiple LLM providers.',
-    contribution: 'Designed and built the agent independently, including the memory layer and provider routing.',
-    architecture: 'LangGraph orchestration, MCP tool integration, mem0 for persistent memory, multi-provider routing (Gemini, Groq) with Whisper for STT.',
-    features: ['Cross-session persistent memory', 'MCP tool integration', 'Multi-provider LLM routing', 'Speech-to-text via Whisper'],
+      'Built an Arabic-first assistant that listens, answers in Egyptian Arabic, keeps memory across sessions, and picks between language models depending on the task.',
+    contribution: 'Designed and built it independently: the agent, memory, model routing, API, and interface.',
+    architecture:
+      'Groq Whisper for speech recognition → LangGraph agent with tools and mem0 memory → Llama 3.3 or Gemini 2.5 Flash → edge-tts for the spoken reply, served through FastAPI.',
+    features: [
+      'Voice and text chat in Arabic and English',
+      'Memory that carries over between sessions',
+      'Image and document analysis with Gemini',
+      'Tool calling and structured outputs',
+      'Tracing with LangSmith',
+    ],
     results: [],
-    tech: ['LangGraph', 'Gemini', 'Groq', 'Whisper', 'mem0', 'FastAPI'],
+    tech: ['LangGraph', 'FastAPI', 'Groq Whisper', 'Gemini', 'mem0', 'LangSmith'],
     demoUrl: null,
     repoUrl: 'https://github.com/Ahmed1Osman/musa-agent',
     caseStudyUrl: null,
-    screenshots: ['/tab-chat.png'],
-    featured: true,
-  },
-  {
-    slug: 'retailo-lms',
-    name: 'Retailo LMS',
-    org: 'Vionex',
-    oneLiner: 'Bilingual Learning Management System backend, 50+ REST APIs.',
-    category: 'Backend APIs',
-    status: 'production',
-    problem:
-      'A bilingual LMS needed a backend that could handle authentication, role-based access, course management, and media delivery at production reliability.',
-    solution:
-      'Built the FastAPI backend end to end — authentication, RBAC, course management, and 50+ REST APIs — integrated with AWS services for media and translation.',
-    contribution: 'Owned the backend build: API design, database schema, and AWS integration.',
-    architecture: 'FastAPI backend, PostgreSQL, Redis caching, AWS S3 + CloudFront for media, MediaConvert for video processing, Translate for bilingual content, Zoom API integration.',
-    features: ['Role-based access control', '50+ REST endpoints', 'Bilingual content pipeline via AWS Translate', 'Video delivery via S3 + CloudFront + MediaConvert'],
-    results: [],
-    tech: ['FastAPI', 'PostgreSQL', 'Redis', 'AWS', 'Railway'],
-    demoUrl: 'https://www.retailoacademy.com/',
-    repoUrl: null,
-    caseStudyUrl: null,
-    screenshots: ['/image.png'],
+    screenshots: ['/musa-voice.png'],
     featured: true,
   },
   {
     slug: 'mansoura-ophthalmic-booking',
-    name: 'Mansoura Ophthalmic Hospital Booking System',
+    name: 'Mansoura Ophthalmic Hospital Booking',
     org: 'Vionex',
-    oneLiner: 'Bilingual hospital booking platform with real-time scheduling.',
-    category: 'Backend APIs',
+    oneLiner: 'Bilingual booking site for an eye hospital, with real-time scheduling.',
+    category: 'Full-Stack Platforms',
     status: 'production',
     problem:
-      'A hospital needed a bilingual booking system with real-time scheduling and national ID parsing for patient intake, plus visibility into production issues after launch.',
+      'The hospital needed online booking in Arabic and English, correct patient details at intake, and a way to see problems after launch.',
     solution:
-      'Built a bilingual booking platform with real-time scheduling and national ID parsing, with production monitoring and analytics built in from day one.',
-    contribution: 'Built the platform and instrumented it for production monitoring.',
-    architecture: 'Flask backend, PostgreSQL, deployed on Railway, Sentry for error monitoring, PostHog for product analytics.',
-    features: ['Real-time appointment scheduling', 'National ID parsing', 'Production error monitoring', 'Usage analytics'],
+      'Built a bilingual booking platform with real-time scheduling and national ID parsing, with monitoring and analytics included from the start.',
+    contribution: 'Developed the platform and set up its production monitoring.',
+    architecture: 'Flask backend and PostgreSQL on Railway, Sentry for errors, PostHog for usage analytics.',
+    features: ['Real-time appointment scheduling', 'National ID parsing', 'Arabic and English interface', 'Error monitoring and usage analytics'],
     results: [],
     tech: ['Flask', 'PostgreSQL', 'Railway', 'Sentry', 'PostHog'],
     demoUrl: 'https://www.ramadmansourabooking.com/',
     repoUrl: null,
     caseStudyUrl: null,
-    screenshots: ['/image copy.png'],
+    screenshots: ['/mansoura-booking.png'],
+    featured: true,
+  },
+  {
+    slug: 'healthcare-management-platform',
+    name: 'Healthcare Management Platform',
+    org: 'Vionex',
+    oneLiner: 'Offline-first system for eye clinics: patient records, examinations, and Arabic PDF reports.',
+    category: 'Full-Stack Platforms',
+    status: 'production',
+    problem:
+      'Eye clinics need patient records and examinations available even when the internet connection drops, with reports printed in Arabic.',
+    solution:
+      'Delivered an offline-first ophthalmology system with a React interface and a secured FastAPI backend, deployed in containers.',
+    contribution: 'Designed the architecture and built the frontend, the backend, and the deployment.',
+    architecture: 'React (TypeScript) frontend, FastAPI with SQLAlchemy and WebSockets, PostgreSQL, Docker on Railway.',
+    features: [
+      'Patient records and medical examinations',
+      'Works offline first',
+      'Right-to-left Arabic PDF reports',
+      'JWT sign-in, role-based access, and AES-256 encryption',
+    ],
+    results: [],
+    tech: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'WebSockets', 'Docker'],
+    demoUrl: null,
+    repoUrl: null,
+    caseStudyUrl: null,
+    screenshots: [],
+    featured: true,
+  },
+  {
+    slug: 'elixir-training-platform',
+    name: 'Elixir',
+    org: 'Vionex',
+    oneLiner: 'Bilingual pharmacy training platform with AI voice customers and a website for managers.',
+    category: 'Full-Stack Platforms',
+    status: 'production',
+    problem:
+      'Pharmacy teams need to practise customer conversations and product knowledge, and managers need to see how each branch is doing.',
+    solution:
+      'A training platform in Arabic and English where trainees talk to AI customers, with a website where managers follow progress, give assignments, and edit content.',
+    contribution:
+      'Lead the server, the manager website, the AI models, and the AWS infrastructure. The 3D app is built with teammates.',
+    architecture: 'Go API with SQLite, JavaScript manager website, AWS Bedrock and ElevenLabs for AI, running on EC2, S3, and CloudFront.',
+    features: [
+      'Trainee progress, assignments, and leaderboards',
+      'Access by company, city, and branch',
+      'AI import of product lists from Excel, PDF, and images, with manager approval',
+      'Backups, monitoring alerts, and CI/CD',
+    ],
+    results: [],
+    tech: ['Go', 'SQLite', 'JavaScript', 'AWS', 'Bedrock', 'ElevenLabs'],
+    demoUrl: null,
+    repoUrl: null,
+    caseStudyUrl: null,
+    screenshots: [],
+    featured: true,
+  },
+  {
+    slug: 'retailo-lms',
+    name: 'Retailo Academy',
+    org: 'Vionex',
+    oneLiner: 'Backend for a bilingual learning platform, with 50+ REST APIs.',
+    category: 'Full-Stack Platforms',
+    status: 'production',
+    problem:
+      'A bilingual learning platform needed a backend for accounts, permissions, courses, video, and live sessions.',
+    solution:
+      'Built the FastAPI backend: authentication, role-based permissions, course management, and AWS services for media and translation.',
+    contribution: 'Owned the backend: API design, database, and AWS integration.',
+    architecture:
+      'FastAPI, PostgreSQL, and Redis, with AWS S3 and CloudFront for media, MediaConvert for video, Translate for bilingual content, and Zoom for live sessions.',
+    features: ['Role-based permissions', '50+ REST endpoints', 'Video processing and delivery', 'Transcription, translation, and live sessions'],
+    results: [],
+    tech: ['FastAPI', 'PostgreSQL', 'Redis', 'AWS', 'Docker'],
+    demoUrl: 'https://www.retailoacademy.com/',
+    repoUrl: null,
+    caseStudyUrl: null,
+    screenshots: ['/retailo-academy.png'],
+    featured: false,
+  },
+  {
+    slug: 'intelligent-rag-system',
+    name: 'Document Q&A (RAG)',
+    oneLiner: 'Ask questions about your own documents and get answers with their sources.',
+    category: 'RAG Systems',
+    status: 'shipped',
+    problem: 'Finding one answer inside a large set of documents is slow, and an answer without its source is hard to trust.',
+    solution:
+      'Built a system that indexes uploaded documents, finds the relevant passages, and answers with links back to them.',
+    contribution: 'Designed and built it end to end.',
+    architecture: 'Next.js interface, FastAPI backend, ChromaDB for vector search, PostgreSQL and Redis, Airflow for scheduled ingestion, all in Docker Compose.',
+    features: ['Document upload and indexing', 'Answers with sources', 'Scheduled ingestion with Airflow', 'Runs with Docker Compose'],
+    results: [],
+    tech: ['FastAPI', 'Next.js', 'ChromaDB', 'LangChain', 'Airflow', 'Docker'],
+    demoUrl: null,
+    repoUrl: 'https://github.com/Ahmed1Osman/RAG-System',
+    caseStudyUrl: null,
+    screenshots: ['/rag-chat.png'],
     featured: false,
   },
   {
@@ -161,7 +193,7 @@ export const projects: Project[] = [
     tech: ['Neo4j', 'LangChain', 'Llama 3', 'GraphRAG'],
     demoUrl: null,
     repoUrl: null,
-    caseStudyUrl: null, 
+    caseStudyUrl: null,
     screenshots: [],
     featured: false,
   },

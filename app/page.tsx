@@ -19,15 +19,15 @@ export default function Home() {
         <Container className="py-24">
           <SectionHeading
             eyebrow="What I build"
-            title="Production AI systems, not demos."
-            description="LLM applications, retrieval pipelines, and agentic systems that run in real deployments — with the backend, cloud, and CI/CD work that makes them actually ship."
+            title="From the first idea to a running product."
+            description="I work across the whole product, so the interface, the server, the AI, and the deployment fit together."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-lg overflow-hidden">
             {[
-              { label: 'LLM Applications', desc: 'Fine-tuning, evaluation, and deployment of production LLMs.' },
-              { label: 'RAG Systems', desc: 'Hybrid retrieval, reranking, and RAGAS-evaluated accuracy.' },
-              { label: 'Agentic AI', desc: 'LangGraph orchestration, MCP tool use, persistent memory.' },
-              { label: 'Backend & Cloud', desc: 'FastAPI services on AWS, containerized and CI/CD-deployed.' },
+              { label: 'Web Applications', desc: 'React and TypeScript interfaces, in Arabic and English.' },
+              { label: 'APIs & Data', desc: 'Python and Go services with PostgreSQL, Redis, and access control.' },
+              { label: 'AI Agents & Voice', desc: 'Assistants that use tools, remember, listen, and answer from your documents.' },
+              { label: 'Cloud & Automation', desc: 'AWS, Docker, and CI/CD, plus n8n workflows for daily business tasks.' },
             ].map((item) => (
               <div key={item.label} className="bg-bg p-6">
                 <h3 className="font-semibold text-ink" style={{ fontFamily: 'var(--font-display)' }}>
@@ -47,7 +47,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Selected work"
               title="Featured projects"
-              description="A sample of systems I've designed and shipped — full breakdowns on each project page."
+              description="Client platforms and personal work. Each page explains what my part was."
             />
             <Link
               href="/projects"
@@ -67,7 +67,7 @@ export default function Home() {
       {/* Stack */}
       <section>
         <Container className="py-24">
-          <SectionHeading eyebrow="Stack" title="Technologies I work with daily" />
+          <SectionHeading eyebrow="Stack" title="Tools I work with" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {skillGroups.map((group) => (
               <div key={group.category}>

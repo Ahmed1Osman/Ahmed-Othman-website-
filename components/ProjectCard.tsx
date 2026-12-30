@@ -12,8 +12,20 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group block border border-line rounded-lg p-6 bg-surface hover:bg-surface-hover hover:border-faint transition-colors"
+      className="group flex flex-col border border-line rounded-lg overflow-hidden bg-surface hover:bg-surface-hover hover:border-faint transition-colors"
     >
+      {project.screenshots[0] && (
+        <div className="aspect-[16/8] border-b border-line overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.screenshots[0]}
+            alt={`Screenshot of ${project.name}`}
+            loading="lazy"
+            className="w-full h-full object-cover object-top"
+          />
+        </div>
+      )}
+      <div className="p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <span className="eyebrow">{project.category}</span>
@@ -50,6 +62,7 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       <div className="mt-5 text-xs text-faint" style={{ fontFamily: 'var(--font-mono)' }}>
         {statusLabel[project.status]}
+      </div>
       </div>
     </Link>
   );

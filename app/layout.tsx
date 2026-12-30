@@ -16,13 +16,14 @@ export const metadata: Metadata = {
   creator: 'Ahmed Othman',
   robots: { index: true, follow: true },
   title: {
-    default: 'Ahmed Othman — AI Engineer (LLM Systems, RAG, Agentic AI)',
-    template: '%s — Ahmed Othman',
+    default: 'Ahmed Othman | Full-Stack AI Engineer',
+    template: '%s | Ahmed Othman',
   },
   description:
-    'Ahmed Othman is an AI Engineer building production LLM systems, RAG pipelines, and agentic AI — with a focus on Arabic NLP, backend engineering, and AWS infrastructure.',
+    'Ahmed Othman is a Full-Stack AI Engineer in Giza, Egypt. He builds web applications, APIs, AI agents, and voice assistants, and deploys them on AWS.',
   keywords: [
     'Ahmed Othman',
+    'Full-Stack AI Engineer',
     'AI Engineer',
     'AI Engineer Egypt',
     'LLM Engineer',
@@ -33,18 +34,18 @@ export const metadata: Metadata = {
     'Arabic NLP Engineer',
   ],
   openGraph: {
-    title: 'Ahmed Othman — AI Engineer',
+    title: 'Ahmed Othman | Full-Stack AI Engineer',
     description:
-      'Production LLM systems, RAG pipelines, and agentic AI — with a focus on Arabic NLP and backend engineering.',
+      'Web applications, APIs, AI agents, and voice assistants, from client requirements to production.',
     url: siteUrl,
     siteName: 'Ahmed Othman',
     type: 'website',
-    images: [{ url: '/ahmed-othman-ai-engineer.jpg', width: 1024, height: 1024, alt: 'Ahmed Othman, AI Engineer' }],
+    images: [{ url: '/ahmed-othman-ai-engineer.jpg', width: 1024, height: 1024, alt: 'Ahmed Othman, Full-Stack AI Engineer' }],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Ahmed Othman — AI Engineer',
-    description: 'Production LLM systems, RAG pipelines, and agentic AI.',
+    card: 'summary',
+    title: 'Ahmed Othman | Full-Stack AI Engineer',
+    description: 'Web applications, APIs, AI agents, and voice assistants, from client requirements to production.',
     images: ['/ahmed-othman-ai-engineer.jpg'],
   },
 };
@@ -55,13 +56,13 @@ const personJsonLd = {
   name: 'Ahmed Othman',
   url: siteUrl,
   image: `${siteUrl}/ahmed-othman-ai-engineer.jpg`,
-  jobTitle: 'AI Engineer',
+  jobTitle: 'Full-Stack AI Engineer',
   description:
-    'AI Engineer building production LLM systems, RAG pipelines, and agentic AI, with a focus on Arabic NLP.',
+    'Full-Stack AI Engineer building web applications, APIs, AI agents, and voice assistants.',
   worksFor: { '@type': 'Organization', name: 'Vionex Digital Solutions' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Nile University' },
   address: { '@type': 'PostalAddress', addressLocality: 'Giza', addressCountry: 'EG' },
-  knowsAbout: ['Large Language Models', 'Retrieval-Augmented Generation', 'Agentic AI', 'Arabic NLP', 'Workflow Automation'],
+  knowsAbout: ['Full-Stack Development', 'Large Language Models', 'Retrieval-Augmented Generation', 'Agentic AI', 'Arabic NLP', 'Workflow Automation'],
   sameAs: [
     'https://www.linkedin.com/in/ahmed-othman-a38805232/',
     'https://github.com/Ahmed1Osman',

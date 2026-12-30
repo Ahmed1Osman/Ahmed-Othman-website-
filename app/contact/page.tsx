@@ -19,17 +19,17 @@ export default function Contact() {
     <Container className="py-24">
       <span className="eyebrow">Get in touch</span>
       <h1 className="mt-3 text-4xl sm:text-5xl font-semibold text-ink tracking-tight max-w-2xl" style={{ fontFamily: 'var(--font-display)' }}>
-        Building something with LLMs, RAG, or automation? Let&apos;s talk.
+        Have a role or a project in mind? Let&apos;s talk.
       </h1>
       <p className="mt-4 text-muted max-w-xl leading-relaxed">
-        Open to full-time AI engineering roles, freelance builds, and automation projects.
+        Open to full-time roles, freelance work, and automation projects.
         Fastest way to reach me is email or WhatsApp.
       </p>
 
       <div className="mt-8">
         <a
           href="/cv.pdf"
-          download
+          download="Ahmed-Othman-CV.pdf"
           className="inline-flex items-center gap-2 px-5 py-3 bg-accent text-bg font-semibold rounded-md hover:opacity-90 transition-opacity"
         >
           <Download size={16} /> Download CV
@@ -51,7 +51,7 @@ export default function Contact() {
         ))}
         <div className="flex items-center gap-3 border border-line rounded-lg p-5 sm:col-span-2">
           <MapPin size={20} className="text-faint shrink-0" />
-          <span className="text-muted">Cairo, Egypt · open to remote</span>
+          <span className="text-muted">Giza, Egypt · open to remote</span>
         </div>
       </div>
     </Container>

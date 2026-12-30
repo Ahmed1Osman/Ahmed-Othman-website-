@@ -6,7 +6,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ahmed-othman-websit
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticPages = ['', '/about', '/projects', '/automation', '/experience', '/blog', '/contact'];
+  const staticPages = ['', '/about', '/projects', '/automation', '/experience', '/contact'];
   return [
     ...staticPages.map((path) => ({
       url: `${siteUrl}${path}`,

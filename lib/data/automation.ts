@@ -1,100 +1,61 @@
-export const automationStack = [
-  'n8n',
-  'Make',
-  'Zapier',
-  'OpenAI',
-  'APIs',
-  'CRMs',
-  'Slack',
-  'Email',
-];
+export const automationStack = ['n8n', 'Make', 'Zapier', 'Azure OpenAI', 'Google Sheets', 'Gmail', 'Slack', 'Webhooks'];
 
-export const automationSystems = [
+export interface AutomationSystem {
+  slug: string;
+  name: string;
+  kind: string;
+  businessProblem: string;
+  workflow: string;
+  aiProcessing: string;
+  result: string;
+  integrations: string[];
+  repoUrl: string | null;
+}
+
+// Only systems that were really built and delivered belong here.
+export const automationSystems: AutomationSystem[] = [
   {
-    slug: 'ai-lead-qualification',
-
-    name: 'AI Lead Qualification & Routing System',
-
-    businessProblem:
-      'Sales teams waste time on unqualified leads, slow responses, and missed opportunities — leading to lost revenue.',
-
-    workflow:
-      'When a lead submits a form or sends a message, the system instantly evaluates intent, urgency, and fit, then routes the lead to the right sales rep or pipeline automatically.',
-
-    aiProcessing:
-      'The AI reads messages, understands intent, scores lead quality, and prioritizes based on buying signals.',
-
-    integrations: ['n8n', 'OpenAI', 'CRM', 'Slack', 'Email'],
-
-    result:
-      'Faster response times, higher conversion rates, and sales teams focused only on high-quality leads.',
-
-    screenshots: ['/images/lead-system.png'],
+    slug: 'meeting-optimizer',
+    name: 'Meeting Summaries & Action Items',
+    kind: 'Personal project',
+    businessProblem: 'Decisions and tasks from long meetings get lost when nobody writes them down.',
+    workflow: 'A meeting recording is sent to the workflow, including audio files larger than 25 MB.',
+    aiProcessing: 'The audio is transcribed, then the model writes a summary and pulls out each task.',
+    result: 'Tasks are saved in Google Sheets and sent to the team through Slack and Gmail.',
+    integrations: ['n8n', 'Azure OpenAI', 'Google Sheets', 'Slack', 'Gmail'],
+    repoUrl: 'https://github.com/Ahmed1Osman/ai-meeting-optimizer-',
   },
-
   {
-    slug: 'ai-customer-support',
-
-    name: 'AI Customer Support Automation',
-
-    businessProblem:
-      'Support teams are overwhelmed with repetitive questions, causing slow replies and poor customer experience.',
-
-    workflow:
-      'Incoming emails or chat messages are automatically handled by AI, which replies instantly or routes complex issues to a human.',
-
-    aiProcessing:
-      'AI understands customer intent, generates helpful responses, and retrieves answers from company knowledge.',
-
-    integrations: ['n8n', 'OpenAI', 'Gmail', 'Slack', 'Helpdesk'],
-
-    result:
-      'Reduced support workload, faster response times, and improved customer satisfaction.',
-
-    screenshots: [],
+    slug: 'financial-approvals',
+    name: 'Financial Workflow Approvals',
+    kind: 'Client project',
+    businessProblem: 'Financial steps need to move faster without anyone losing control over sensitive decisions.',
+    workflow: 'I mapped the client\u2019s process and agreed the requirements and acceptance criteria first.',
+    aiProcessing: 'The automation prepares each step and stops for human approval before anything sensitive.',
+    result: 'A working n8n automation, delivered with handover notes.',
+    integrations: ['n8n', 'LLMs', 'Human approval'],
+    repoUrl: null,
   },
-
   {
-    slug: 'invoice-processing',
-
-    name: 'Automated Invoice Processing',
-
-    businessProblem:
-      'Manual invoice handling is slow, error-prone, and wastes operational time.',
-
-    workflow:
-      'Invoices are automatically extracted from emails or uploads, processed, and stored in accounting systems.',
-
-    aiProcessing:
-      'AI reads PDFs, extracts structured data, and validates fields like totals and vendors.',
-
-    integrations: ['n8n', 'OCR', 'Google Sheets', 'Accounting সফটware'],
-
-    result:
-      'Accurate financial records, faster processing, and reduced manual effort.',
-
-    screenshots: [],
+    slug: 'medical-clinics',
+    name: 'Medical Clinic Workflows',
+    kind: 'Freelance',
+    businessProblem: 'Clinics repeat the same daily administrative work by hand, and every clinic works differently.',
+    workflow: 'I start from how the clinic already works and what its staff need.',
+    aiProcessing: 'Repeated steps move into n8n workflows adapted to that clinic.',
+    result: 'Automation systems built and delivered to medical clinics.',
+    integrations: ['n8n'],
+    repoUrl: null,
   },
-
   {
-    slug: 'content-repurposing',
-
-    name: 'AI Content Repurposing Engine',
-
-    businessProblem:
-      'Content creation is time-consuming, and most businesses fail to reuse existing content effectively.',
-
-    workflow:
-      'A single piece of content (video, blog) is transformed into multiple formats like posts, tweets, and emails.',
-
-    aiProcessing:
-      'AI summarizes, rewrites, and adapts tone for different platforms automatically.',
-
-    integrations: ['n8n', 'OpenAI', 'Notion', 'Social APIs'],
-
-    result:
-      'More content output with less effort and consistent brand presence.',
-
-    screenshots: [],
+    slug: 'crm-automation',
+    name: 'CRM Automation',
+    kind: 'Freelance',
+    businessProblem: 'Customer details and follow-ups are hard to keep up to date by hand.',
+    workflow: 'The client\u2019s requirements are turned into clear workflow steps.',
+    aiProcessing: 'n8n carries out those steps and keeps the customer records moving.',
+    result: 'Working CRM automations delivered to freelance clients.',
+    integrations: ['n8n', 'CRM'],
+    repoUrl: null,
   },
 ];

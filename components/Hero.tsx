@@ -1,46 +1,28 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import Container from './Container';
-
-const stats = [
-  { label: 'MedAraBench rank', value: '#8 / 18' },
-  { label: 'RAG answer accuracy (RAGAS)', value: '90%+' },
-  { label: 'Years shipping production AI', value: '2+' },
-];
 
 export default function Hero() {
   return (
     <section className="relative border-b border-line">
-      <Container className="py-24 lg:py-32">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/ahmed-othman-ai-engineer.jpg"
-            alt="Ahmed Othman, AI Engineer"
-            width={96}
-            height={96}
-            className="w-24 h-24 rounded-full object-cover border border-line mb-6"
-          />
+      <Container className="py-16 lg:py-28 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-10 lg:gap-16 items-center">
+        <div>
           <div className="flex items-center gap-2 mb-6">
             <span className="status-dot" />
-            <span className="eyebrow">Available for select freelance & full-time roles</span>
+            <span className="eyebrow">Open to full-time & freelance work</span>
           </div>
 
           <h1
             className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-ink leading-[1.1] max-w-3xl"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            AI Engineer building production LLM, RAG, and agentic systems.
+            I build web products and put useful AI inside them.
           </h1>
 
           <p className="mt-6 text-lg text-muted max-w-2xl leading-relaxed">
-            I design and ship LLM applications, retrieval pipelines, and multi-agent systems —
-            deployed in healthcare and government infrastructure across Egypt. Backend-first:
-            FastAPI, AWS, and Docker under everything. Strong focus on Arabic NLP, where
-            production-grade tooling is still rare.
+            I&apos;m Ahmed, a Full-Stack AI Engineer in Giza, Egypt. I take products from client
+            requirements to production: web interfaces, APIs, databases, AI features, and cloud
+            deployment. Most of my work is in healthcare and education, often in Arabic.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -57,23 +39,18 @@ export default function Hero() {
               Get in touch
             </Link>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-px bg-line border border-line rounded-lg overflow-hidden"
-        >
-          {stats.map((s) => (
-            <div key={s.label} className="bg-bg p-6">
-              <div className="text-3xl font-semibold text-accent" style={{ fontFamily: 'var(--font-mono)' }}>
-                {s.value}
-              </div>
-              <div className="mt-1 text-sm text-muted">{s.label}</div>
-            </div>
-          ))}
-        </motion.div>
+        <div className="order-first lg:order-last w-32 sm:w-40 lg:w-full aspect-square rounded-2xl overflow-hidden border border-line bg-white">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/ahmed-othman-ai-engineer.jpg"
+            alt="Ahmed Othman, Full-Stack AI Engineer"
+            width={1024}
+            height={1024}
+            className="w-full h-full object-cover scale-[1.18] origin-bottom"
+          />
+        </div>
       </Container>
     </section>
   );

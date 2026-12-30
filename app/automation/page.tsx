@@ -8,15 +8,15 @@ import { automationSystems, automationStack } from '@/lib/data/automation';
 export const metadata: Metadata = {
   title: 'AI Automation Systems',
   description:
-    'Business automation systems built with n8n and LLMs — lead gen, CRM, document processing, and workflow automation.',
+    'Workflow automation with n8n and AI for clinics, finance, CRM, and meetings.',
 };
 
 export default function Automation() {
   return (
-    <Container>
+    <Container className="py-24">
       {/* Header */}
       <div>
-        <p className="text-sm text-accent font-medium">AI Automation</p>
+        <span className="eyebrow">Automation</span>
 
         <h1
           className="mt-3 text-4xl sm:text-5xl font-semibold text-ink tracking-tight max-w-3xl"
@@ -26,9 +26,8 @@ export default function Automation() {
         </h1>
 
         <p className="mt-4 text-muted max-w-2xl leading-relaxed">
-          I build workflow automation that connects LLMs to the tools a business already uses —
-          n8n, Make, and Zapier orchestrating APIs, LLM calls, and integrations end to end.
-          These systems solve real operational problems, not just demos.
+          I connect AI to the tools a business already uses, so repeated work happens on its own and
+          people still approve what matters. These are systems I have built.
         </p>
       </div>
 
@@ -77,8 +76,9 @@ export default function Automation() {
                 key={sys.slug}
                 className="border border-line rounded-lg p-6 bg-surface block hover:border-accent transition"
               >
+                <span className="eyebrow">{sys.kind}</span>
                 <h3
-                  className="font-semibold text-ink"
+                  className="mt-2 text-xl font-semibold text-ink"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   {sys.name}
@@ -98,7 +98,7 @@ export default function Automation() {
         <SectionHeading
           eyebrow="How I build these"
           title="Business problem → working system"
-          description="Every automation follows: trigger → AI → integrations → result."
+          description="Every automation follows the same four steps."
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-px bg-line border border-line rounded-lg overflow-hidden">
@@ -109,7 +109,7 @@ export default function Automation() {
             },
             {
               step: 'AI processing',
-              desc: 'LLM call — extraction, classification, generation.',
+              desc: 'The model extracts, classifies, or writes what is needed.',
             },
             {
               step: 'Integrations',
@@ -117,7 +117,7 @@ export default function Automation() {
             },
             {
               step: 'Result',
-              desc: 'A real output — task, reply, record, or report.',
+              desc: 'A task, reply, record, or report.',
             },
           ].map((s) => (
             <div key={s.step} className="bg-bg p-6">

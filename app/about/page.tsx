@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Container from '@/components/Container';
-import { education, certifications } from '@/lib/data/experience';
+import { education, certifications, publications } from '@/lib/data/experience';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'AI Engineer focused on LLMs, RAG, agentic AI, and Arabic NLP — background, education, and how I work.',
+  description: 'Full-Stack AI Engineer: background, research, education, and how I work.',
 };
 
 export default function About() {
@@ -14,7 +14,7 @@ export default function About() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/ahmed-othman-ai-engineer.jpg"
-          alt="Ahmed Othman, AI Engineer"
+          alt="Ahmed Othman, Full-Stack AI Engineer"
           className="w-20 h-20 rounded-full object-cover border border-line shrink-0"
         />
         <div>
@@ -23,7 +23,7 @@ export default function About() {
             className="mt-3 text-4xl sm:text-5xl font-semibold text-ink tracking-tight max-w-3xl"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            I build the systems behind the AI product, not just the demo.
+            I like taking an idea all the way to something people use.
           </h1>
         </div>
       </div>
@@ -31,30 +31,41 @@ export default function About() {
       <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2 space-y-6 text-muted leading-relaxed">
           <p>
-            I&apos;m an AI Engineer with 2+ years of experience building and shipping production-grade
-            LLM systems, RAG pipelines, and multi-agent applications — deployed in healthcare and
-            government infrastructure across Egypt.
+            I&apos;m a Full-Stack AI Engineer with 2+ years of experience taking products from client
+            requirements to production. I build web applications end to end, from React and TypeScript
+            interfaces to Python and Go APIs, databases, and AWS deployment.
           </p>
           <p>
-            My focus is agentic AI: LangGraph orchestration, MCP-based tool integration, persistent
-            memory systems, and multimodal pipelines that combine voice, vision, and document
-            understanding. Across the systems I&apos;ve built and evaluated, I&apos;ve measured accuracy
-            improvements ranging from roughly 35% to 90%+, depending on the task — the specifics
-            are broken down on each project page rather than compressed into one headline number.
+            I add AI where it helps the people using the product: agents that use tools, assistants
+            that answer from your documents, voice conversations, and workflow automation. Much of
+            this is in Arabic, where good tools are still limited.
           </p>
           <p>
-            A large part of my work is in Arabic NLP — training, evaluating, and deploying Arabic
-            LLMs, including a medical-reasoning model benchmarked against 18 others. It&apos;s an
-            underserved area: most tooling, evaluation sets, and production patterns are built
-            English-first, so a lot of the work is adapting or building that infrastructure from
-            scratch.
+            Most of my work is in healthcare and education software. I talk to clients directly, turn
+            what they need into clear requirements, and lead the technical work. I use AI coding agents
+            every day to plan, build, and test faster, and I review the code before it is released.
           </p>
           <p>
-            Day to day, that means Python and FastAPI on the backend, PostgreSQL and Redis for
-            storage, Docker and GitHub Actions for shipping, and AWS (Bedrock, Lambda, ECS, S3,
-            and friends) for infrastructure. I also teach — AI, automation, and data analysis — which
-            keeps me explaining these systems clearly, not just building them.
+            I also teach AI and automation in Arabic to technical and non-technical people, which
+            keeps me explaining things clearly.
           </p>
+
+          <div className="pt-6">
+            <h2 className="eyebrow">Research</h2>
+            {publications.map((p) => (
+              <a
+                key={p.url}
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 block border border-line rounded-lg p-6 bg-surface hover:bg-surface-hover hover:border-faint transition-colors"
+              >
+                <p className="font-semibold text-ink" style={{ fontFamily: 'var(--font-display)' }}>{p.title}</p>
+                <p className="mt-1 text-xs text-faint" style={{ fontFamily: 'var(--font-mono)' }}>{p.venue}</p>
+                <p className="mt-3 text-sm">{p.summary}</p>
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="space-y-8">

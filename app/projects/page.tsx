@@ -5,7 +5,7 @@ import { projects } from '@/lib/data/projects';
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'AI systems, RAG pipelines, agents, and backend platforms I have built and shipped.',
+  description: 'Web platforms, AI agents, and document systems Ahmed Othman has worked on.',
 };
 
 export default function Projects() {
@@ -18,8 +18,8 @@ export default function Projects() {
         Projects
       </h1>
       <p className="mt-4 text-muted max-w-2xl leading-relaxed">
-        Real systems, not coursework demos. Each one links to a full breakdown — problem, approach,
-        architecture, and results where I have them.
+        Client platforms, AI agents, and personal projects. Each page explains the problem, how it
+        works, and what my part was.
       </p>
 
       <div className="mt-16 space-y-16">

@@ -16,32 +16,44 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'vionex',
     company: 'Vionex Digital Solutions',
-    role: 'Full Stack AI Engineer',
+    role: 'Head of AI & Automation',
     period: 'Jun 2025 — Present',
     commitment: 'Part-time',
     current: true,
     bullets: [
-      'Designed, developed, and deployed production AI and full-stack applications using Python, FastAPI, React, PostgreSQL, Docker, and AWS.',
-      'Built AI-powered enterprise applications for healthcare, government, and education using LLMs, RAG, LangGraph, tool calling, vector search, and multimodal AI.',
-      'Contributed to training, evaluation, benchmarking, and deployment of Arabic Large Language Models.',
-      'Designed and deployed scalable AWS-based AI infrastructure — Bedrock, Lambda, ECS, API Gateway, S3, DynamoDB, RDS, IAM.',
-      'Built and maintained backend services for a bilingual Learning Management System with 50+ REST APIs, Redis, and cloud infrastructure.',
-      'Automated CI/CD pipelines using Docker, GitHub Actions, Amazon ECR, and ECS.',
+      'Build production AI and operational applications for healthcare, government, and education, from client requirements to deployment.',
+      'Lead the technical work on a bilingual training platform: server, manager website, AI models, and AWS infrastructure.',
+      'Built LLM workflows with LangGraph, tool calling, RAG, and multimodal AI.',
+      'Developed a bilingual learning platform backend with 50+ REST APIs, role-based permissions, and Redis.',
+      'Integrated storage, video processing, transcription, translation, and live sessions, and automated releases with Docker and GitHub Actions.',
     ],
-    tech: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Docker', 'AWS', 'LangGraph', 'RAG'],
+    tech: ['Python', 'FastAPI', 'Go', 'React', 'PostgreSQL', 'AWS', 'Docker', 'LangGraph'],
+  },
+  {
+    id: 'instant',
+    company: 'Instant Software Solutions',
+    role: 'AI Instructor',
+    period: 'Sep 2026 — Dec 2026',
+    commitment: 'Remote',
+    current: false,
+    bullets: [
+      'Delivered and recorded structured AI training built on real examples, exercises, and applied projects.',
+      'Guided learners through project requirements, implementation, and troubleshooting.',
+    ],
+    tech: ['Generative AI', 'AI Tools', 'Training'],
   },
   {
     id: 'elevorix',
     company: 'Elevorix Academy',
     role: 'AI & Automation Instructor',
-    period: 'Dec 2025 — Present',
-    commitment: 'Part-time',
-    current: true,
+    period: 'Dec 2025 — Dec 2026',
+    commitment: 'Remote',
+    current: false,
     bullets: [
-      'Train technical and non-technical professionals in NLP, AI agents, RAG pipelines, and workflow automation using n8n, Make, and Zapier.',
-      'Focus on production deployment across finance, marketing, and operations — participants leave with working systems, not slides.',
+      'Delivered practical AI and automation training in Arabic for technical and non-technical professionals.',
+      'Covered generative AI, agents, RAG, n8n, Make, and Zapier, with working systems for finance, marketing, and operations.',
     ],
-    tech: ['n8n', 'Make', 'Zapier', 'NLP', 'AI Agents'],
+    tech: ['n8n', 'Make', 'Zapier', 'RAG', 'AI Agents'],
   },
   {
     id: 'innocode',
@@ -98,6 +110,16 @@ export const education = {
     tech: ['Llama 3', 'Neo4j', 'Ollama', 'GraphRAG', 'React', 'LangChain'],
   },
 };
+
+export const publications = [
+  {
+    title: 'Selection, Not Scale: A Pre-Registered Ladder Study of a 0.6B Arabic MCQ Generator',
+    venue: 'Preprint, Zenodo · Nov 2026',
+    url: 'https://doi.org/10.5281/zenodo.24357372',
+    summary:
+      'Shows that choosing the best answer at test time drives nearly all the quality gains of a small Arabic question generator, bringing it level with a tuned model almost three times its size.',
+  },
+];
 
 export const certifications = [
   'Machine Learning Specialization',
